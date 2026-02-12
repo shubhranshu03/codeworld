@@ -5,6 +5,16 @@
   --foreground: #171717;
 }
 
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,15 +22,96 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  max-width: 100vw;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hand (pointer) cursor on interactive elements instead of arrow */
+button,
+a,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select,
+label[for],
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+/* Mobile navbar: only logo, search, dark/light mode */
+@media (max-width: 768px) {
+  .app-nav {
+    padding: 0.5rem 1rem !important;
+  }
+  .app-nav-center {
+    display: none !important;
+  }
+  .app-nav-signup {
+    display: none !important;
+  }
+}
+
+/* Hide course section subtitle on mobile */
+@media (max-width: 768px) {
+  .course-section-subtitle {
+    display: none !important;
+  }
+}
+
+.hero-title {
+  cursor: default;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+
+.hero-title:hover {
+  color: #ffe066;
+  filter: brightness(1.15) drop-shadow(0 0 8px rgba(255, 235, 59, 0.8));
+  transform: translateY(-2px) scale(1.02);
+  text-shadow:
+    1px 1px 0 #1a0f0a,
+    2px 2px 0 #1a0f0a,
+    3px 3px 0 rgba(26, 15, 10, 0.9),
+    4px 4px 0 rgba(26, 15, 10, 0.7),
+    5px 5px 0 rgba(26, 15, 10, 0.5),
+    6px 6px 8px rgba(26, 15, 10, 0.4),
+    -2px -2px 0 #1a0f0a,
+    2px -2px 0 #1a0f0a,
+    -2px 2px 0 #1a0f0a,
+    0 2px 0 #1a0f0a,
+    0 -2px 0 #1a0f0a,
+    2px 0 0 #1a0f0a,
+    -2px 0 0 #1a0f0a,
+    0 0 20px #ffeb3b,
+    0 0 40px #ffc107,
+    0 0 60px rgba(255, 193, 7, 0.8),
+    0 0 80px rgba(255, 235, 59, 0.5),
+    -1px -1px 0 rgba(255, 255, 240, 1);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
