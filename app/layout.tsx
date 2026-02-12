@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/Home/og.png"],
   },
+  icons: {
+    icon: "/Home/fav.png",
+    apple: "/Home/fav.png",
+  },
 };
 
 export default function RootLayout({
