@@ -139,7 +139,7 @@ export default function CourseExplore() {
         fontFamily: "var(--font-minecraft), 'Minecraftia', sans-serif",
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? "translateY(0)" : "translateY(24px)",
-        transition: "opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
+        transition: "opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease",
       }}
     >
       <div style={{ width: "100%", maxWidth: "1600px", margin: "0 auto" }}>
@@ -201,6 +201,7 @@ export default function CourseExplore() {
               fill="none"
               stroke="rgba(255,255,255,0.5)"
               strokeWidth="2"
+              className="opacity-50"
               style={{ flexShrink: 0, marginRight: "0.5rem" }}
             >
               <circle cx="11" cy="11" r="8" />
@@ -281,10 +282,10 @@ export default function CourseExplore() {
               style={{
                 borderRadius: "12px",
                 overflow: "hidden",
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "color-mix(in srgb, var(--foreground) 4%, var(--background))",
+                border: "1px solid color-mix(in srgb, var(--foreground) 8%, transparent)",
                 cursor: "pointer",
-                transition: "transform 0.2s, box-shadow 0.2s",
+                transition: "transform 0.2s, box-shadow 0.2s, background 0.3s",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-4px)";
@@ -339,7 +340,8 @@ export default function CourseExplore() {
               <div style={{ padding: "1.25rem" }}>
                 <span
                   style={{
-                    color: "rgba(255,255,255,0.5)",
+                    color: "var(--foreground)",
+                    opacity: 0.5,
                     fontSize: "0.75rem",
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
@@ -349,7 +351,7 @@ export default function CourseExplore() {
                 </span>
                 <h3
                   style={{
-                    color: "#fff",
+                    color: "var(--foreground)",
                     fontSize: "1.25rem",
                     fontWeight: "bold",
                     margin: "0.25rem 0 0.5rem",
@@ -359,7 +361,8 @@ export default function CourseExplore() {
                 </h3>
                 <p
                   style={{
-                    color: "rgba(255,255,255,0.8)",
+                    color: "var(--foreground)",
+                    opacity: 0.8,
                     fontSize: "0.9rem",
                     lineHeight: 1.5,
                     margin: 0,
@@ -379,8 +382,8 @@ export default function CourseExplore() {
                     marginTop: "0.75rem",
                     padding: "0.2rem 0.5rem",
                     borderRadius: "4px",
-                    background: "rgba(255,255,255,0.15)",
-                    color: "#fff",
+                    background: "color-mix(in srgb, var(--foreground) 10%, transparent)",
+                    color: "var(--foreground)",
                     fontSize: "0.7rem",
                     fontWeight: "bold",
                   }}

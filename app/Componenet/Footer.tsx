@@ -6,9 +6,9 @@ export default function Footer() {
     return (
         <>
             {/* Smooth Transition Gradient */}
-            <div className="w-full h-24 bg-gradient-to-b from-[#050510] to-black" />
+            <div className="w-full h-24 bg-gradient-to-b from-transparent to-[var(--background)] opacity-50" />
 
-            <footer className="w-full bg-black border-t border-white/10 text-white">
+            <footer className="w-full bg-[var(--background)] border-t border-current/10 text-[var(--foreground)] transition-colors duration-300">
                 <div className="container mx-auto px-6 lg:px-16 py-12">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
 
@@ -22,15 +22,15 @@ export default function Footer() {
                                     CodeWorld
                                 </h3>
                             </div>
-                            <p className="text-gray-400 text-sm leading-relaxed">
+                            <p className="opacity-70 text-sm leading-relaxed">
                                 The ultimate coding learning platform for developers of all levels.
                             </p>
                         </div>
 
                         {/* Learn Section */}
                         <div>
-                            <h4 className="font-bold mb-4 text-white">Learn</h4>
-                            <ul className="space-y-2 text-gray-400 text-sm">
+                            <h4 className="font-bold mb-4">Learn</h4>
+                            <ul className="space-y-2 opacity-70 text-sm">
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Courses</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Challenges</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Projects</a></li>
@@ -40,8 +40,8 @@ export default function Footer() {
 
                         {/* Community Section */}
                         <div>
-                            <h4 className="font-bold mb-4 text-white">Community</h4>
-                            <ul className="space-y-2 text-gray-400 text-sm">
+                            <h4 className="font-bold mb-4">Community</h4>
+                            <ul className="space-y-2 opacity-70 text-sm">
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Discord</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Forum</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Blog</a></li>
@@ -51,8 +51,8 @@ export default function Footer() {
 
                         {/* Company Section */}
                         <div>
-                            <h4 className="font-bold mb-4 text-white">Company</h4>
-                            <ul className="space-y-2 text-gray-400 text-sm">
+                            <h4 className="font-bold mb-4">Company</h4>
+                            <ul className="space-y-2 opacity-70 text-sm">
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">About Us</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Careers</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Contact</a></li>
@@ -62,23 +62,23 @@ export default function Footer() {
                     </div>
 
                     {/* Bottom Section */}
-                    <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                        <p className="text-gray-400 text-sm">
+                    <div className="border-t border-current/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <p className="opacity-60 text-sm">
                             © 2026 CodeWorld. All rights reserved.
                         </p>
 
                         {/* Social Links */}
                         <div className="flex gap-4">
-                            <a href="#" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#7C3AED] flex items-center justify-center transition-colors">
+                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
                                 <span className="text-sm">𝕏</span>
                             </a>
-                            <a href="#" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#7C3AED] flex items-center justify-center transition-colors">
+                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
                                 <span className="text-sm">in</span>
                             </a>
-                            <a href="#" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#7C3AED] flex items-center justify-center transition-colors">
+                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
                                 <span className="text-sm">GH</span>
                             </a>
-                            <a href="#" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#7C3AED] flex items-center justify-center transition-colors">
+                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
                                 <span className="text-sm">YT</span>
                             </a>
                         </div>
