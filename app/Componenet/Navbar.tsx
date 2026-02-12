@@ -42,11 +42,9 @@ export default function Navbar() {
     backgroundColor: isScrolled
       ? (isDark ? "rgba(10, 10, 12, 0.95)" : "rgba(255, 255, 255, 0.95)")
       : "transparent",
-    borderBottom: isScrolled
-      ? (isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(0,0,0,0.08)")
-      : "1px solid rgba(255,255,255,0.1)",
+    borderBottom: "none",
     fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
-    transition: "background-color 0.3s ease, border-bottom 0.3s ease",
+    transition: "background-color 0.3s ease",
   };
 
   const textColor = isDark ? "#fff" : "#171717";
@@ -68,7 +66,6 @@ export default function Navbar() {
             color: "#fff",
             fontSize: "clamp(0.9rem, 2vw, 1.1rem)",
             fontWeight: "bold",
-            boxShadow: "2px 2px 0 rgba(255,255,255,0.2)",
           }}
         >
           C
@@ -211,19 +208,16 @@ export default function Navbar() {
               fontWeight: "bold",
               border: "none",
               borderRadius: "6px",
-              boxShadow: "4px 4px 0px rgba(255,255,255,0.2)",
               cursor: "pointer",
               transition: "all 0.2s",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = "#6D28D9";
               e.currentTarget.style.transform = "translateY(2px)";
-              e.currentTarget.style.boxShadow = "2px 2px 0px rgba(255,255,255,0.2)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = "#7C3AED";
               e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "4px 4px 0px rgba(255,255,255,0.2)";
             }}
           >
             Sign Up

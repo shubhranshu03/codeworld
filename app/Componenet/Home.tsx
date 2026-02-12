@@ -125,6 +125,8 @@ export default function Home() {
           transform: "translate(-50%, -50%)",
           textAlign: "center",
           zIndex: 5,
+          width: "100%",
+          padding: "0 1rem",
         }}
       >
         <div
@@ -132,16 +134,31 @@ export default function Home() {
           style={{
             color: "#FFFFFF",
             fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
-            fontSize: "clamp(2rem, 5vw, 3rem)",
+            fontSize: "clamp(1.5rem, 5vw, 3rem)",
             fontWeight: "bold",
             textShadow:
               "4px 4px 0px #4C1D95",
+            marginBottom: "1rem",
           }}
         >
-          Welcome To
-          <br />
-          CodeWorld
+          Welcome To CodeWorld
         </div>
+        <p
+          style={{
+            color: "#FFFFFF",
+            fontSize: "clamp(1rem, 2.2vw, 1.35rem)",
+            maxWidth: "800px",
+            margin: "0 auto 2rem",
+            lineHeight: 1.4,
+            fontFamily: "system-ui, -apple-system, sans-serif",
+            fontWeight: "700",
+            textShadow: "0 2px 4px rgba(0,0,0,0.3)",
+          }}
+        >
+          Learn faster with a community that builds, shares, and grows together.
+          <br />
+          Stop watching. Start building.
+        </p>
         <button
           type="button"
           style={{
@@ -154,8 +171,6 @@ export default function Home() {
             fontWeight: "bold",
             border: "none",
             borderRadius: "6px",
-            boxShadow:
-              "4px 4px 0px rgba(255,255,255,0.2)",
             cursor: "pointer",
             textTransform: "capitalize",
             transition: "all 0.2s",
@@ -163,12 +178,10 @@ export default function Home() {
           onMouseEnter={(e) => {
             e.currentTarget.style.backgroundColor = "#6D28D9";
             e.currentTarget.style.transform = "translateY(2px)";
-            e.currentTarget.style.boxShadow = "2px 2px 0px rgba(255,255,255,0.2)";
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = "#7C3AED";
             e.currentTarget.style.transform = "translateY(0)";
-            e.currentTarget.style.boxShadow = "4px 4px 0px rgba(255,255,255,0.2)";
           }}
         >
           Start Now
