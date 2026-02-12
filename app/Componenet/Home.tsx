@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
 import Navbar from "./Navbar";
 
 const CROSSFADE_DURATION = 1.5; // seconds for smoother crossfade
@@ -159,33 +160,34 @@ export default function Home() {
           <br />
           Stop watching. Start building.
         </p>
-        <button
-          type="button"
-          style={{
-            marginTop: "1.5rem",
-            padding: "0.75rem 1.75rem",
-            backgroundColor: "#7C3AED",
-            color: "#FFFFFF",
-            fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
-            fontSize: "clamp(0.85rem, 2.25vw, 1.1rem)",
-            fontWeight: "bold",
-            border: "none",
-            borderRadius: "6px",
-            cursor: "pointer",
-            textTransform: "capitalize",
-            transition: "all 0.2s",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = "#6D28D9";
-            e.currentTarget.style.transform = "translateY(2px)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = "#7C3AED";
-            e.currentTarget.style.transform = "translateY(0)";
-          }}
-        >
-          Start Now
-        </button>
+        <Link href="/user-flow" style={{ display: "inline-block", marginTop: "1.5rem" }}>
+          <button
+            type="button"
+            style={{
+              padding: "0.75rem 1.75rem",
+              backgroundColor: "#7C3AED",
+              color: "#FFFFFF",
+              fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
+              fontSize: "clamp(0.85rem, 2.25vw, 1.1rem)",
+              fontWeight: "bold",
+              border: "none",
+              borderRadius: "6px",
+              cursor: "pointer",
+              textTransform: "capitalize",
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "#6D28D9";
+              e.currentTarget.style.transform = "translateY(2px)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "#7C3AED";
+              e.currentTarget.style.transform = "translateY(0)";
+            }}
+          >
+            Start Now
+          </button>
+        </Link>
       </div>
       {/* Gradient fade at bottom for smooth scroll transition */}
       <div

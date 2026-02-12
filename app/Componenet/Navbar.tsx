@@ -2,6 +2,7 @@
 
 import { useTheme } from "../context/ThemeContext";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 const navLinks = ["Course", "Blog", "Practice", "Pricing"];
 const MOBILE_BREAKPOINT = 768;
@@ -198,30 +199,32 @@ export default function Navbar() {
           )}
         </button>
         {!isMobile && (
-          <button
-            style={{
-              padding: "0.5rem 1.25rem",
-              backgroundColor: "#7C3AED",
-              color: "#FFFFFF",
-              fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
-              fontSize: "0.85rem",
-              fontWeight: "bold",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#6D28D9";
-              e.currentTarget.style.transform = "translateY(2px)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "#7C3AED";
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
-          >
-            Sign Up
-          </button>
+          <Link href="/user-flow">
+            <button
+              style={{
+                padding: "0.5rem 1.25rem",
+                backgroundColor: "#7C3AED",
+                color: "#FFFFFF",
+                fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
+                fontSize: "0.85rem",
+                fontWeight: "bold",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#6D28D9";
+                e.currentTarget.style.transform = "translateY(2px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#7C3AED";
+                e.currentTarget.style.transform = "translateY(0)";
+              }}
+            >
+              Sign Up
+            </button>
+          </Link>
         )}
       </div>
     </nav>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function CallToAction() {
     const [isVisible, setIsVisible] = useState(false);

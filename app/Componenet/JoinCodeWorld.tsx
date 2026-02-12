@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const FEATURES = [
   {
@@ -201,35 +203,34 @@ export default function JoinCodeWorld() {
         </div>
 
         <div style={{ textAlign: "center" }}>
-          <button
-            type="button"
-            className="join-codeworld-btn"
-            style={{
-              padding: "0.75rem 2rem",
-              backgroundColor: "#7C3AED",
-              color: "#FFFFFF",
-              fontFamily: "inherit",
-              fontSize: "1rem",
-              fontWeight: "bold",
-              border: "none",
-              borderRadius: "8px",
-              boxShadow: "4px 4px 0px rgba(255,255,255,0.2)",
-              cursor: "pointer",
-              transition: "all 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#6D28D9";
-              e.currentTarget.style.transform = "translateY(2px)";
-              e.currentTarget.style.boxShadow = "2px 2px 0px rgba(255,255,255,0.2)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "#7C3AED";
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "4px 4px 0px rgba(255,255,255,0.2)";
-            }}
-          >
-            Join CodeWorld now
-          </button>
+          <Link href="/user-flow">
+            <button
+              type="button"
+              className="join-codeworld-btn"
+              style={{
+                padding: "0.75rem 2rem",
+                backgroundColor: "#7C3AED",
+                color: "#FFFFFF",
+                fontFamily: "inherit",
+                fontSize: "1rem",
+                fontWeight: "bold",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+                transition: "all 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#6D28D9";
+                e.currentTarget.style.transform = "translateY(2px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#7C3AED";
+                e.currentTarget.style.transform = "translateY(0)";
+              }}
+            >
+              Join CodeWorld now
+            </button>
+          </Link>
         </div>
       </div>
     </section>

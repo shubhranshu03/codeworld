@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 
 const CATEGORIES = ["All", "AI", "CSS", "Java", "Git", "DSA", "HTML"] as const;
 
@@ -390,36 +391,35 @@ export default function CourseExplore() {
                 >
                   {course.tag}
                 </span>
-                <button
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    marginTop: "1.25rem",
-                    padding: "0.6rem",
-                    backgroundColor: "#7C3AED",
-                    color: "#FFFFFF",
-                    fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
-                    fontSize: "0.85rem",
-                    fontWeight: "bold",
-                    border: "none",
-                    borderRadius: "6px",
-                    boxShadow: "4px 4px 0px rgba(255,255,255,0.2)",
-                    cursor: "pointer",
-                    transition: "all 0.2s",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = "#6D28D9";
-                    e.currentTarget.style.transform = "translateY(2px)";
-                    e.currentTarget.style.boxShadow = "2px 2px 0px rgba(255,255,255,0.2)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = "#7C3AED";
-                    e.currentTarget.style.transform = "translateY(0)";
-                    e.currentTarget.style.boxShadow = "4px 4px 0px rgba(255,255,255,0.2)";
-                  }}
-                >
-                  Learn More
-                </button>
+                <Link href="/user-flow">
+                  <button
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      marginTop: "1.25rem",
+                      padding: "0.6rem",
+                      backgroundColor: "#7C3AED",
+                      color: "#FFFFFF",
+                      fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
+                      fontSize: "0.85rem",
+                      fontWeight: "bold",
+                      border: "none",
+                      borderRadius: "6px",
+                      cursor: "pointer",
+                      transition: "all 0.2s",
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#6D28D9";
+                      e.currentTarget.style.transform = "translateY(2px)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "#7C3AED";
+                      e.currentTarget.style.transform = "translateY(0)";
+                    }}
+                  >
+                    Learn More
+                  </button>
+                </Link>
               </div>
             </article>
           ))}
