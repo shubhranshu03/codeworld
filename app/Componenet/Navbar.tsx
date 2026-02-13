@@ -199,7 +199,7 @@ export default function Navbar() {
           )}
         </button>
         {!isMobile && (
-          <Link href="/user-flow">
+          <Link href="/signup">
             <button
               style={{
                 padding: "0.5rem 1.25rem",

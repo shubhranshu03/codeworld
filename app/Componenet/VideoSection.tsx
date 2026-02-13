@@ -57,7 +57,7 @@ export default function VideoSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen flex items-center justify-center overflow-hidden bg-black text-white"
+      className="relative w-full h-[100dvh] flex items-center justify-center overflow-hidden bg-black text-white"
     >
       {/* Video Background */}
       <video
@@ -101,13 +101,14 @@ export default function VideoSection() {
           style={{
             color: "#FFFFFF",
             fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
-            fontSize: "clamp(2rem, 5vw, 3rem)",
+            fontSize: "clamp(1.75rem, 7vw, 3.5rem)",
             fontWeight: "bold",
+            lineHeight: "1.2",
             textShadow:
-              "4px 4px 0px #4C1D95",
+              "2px 2px 0px #4C1D95",
           }}
         >
-          From fundamentals to real-world projects.
+          Stop consuming. Start creating.
         </div>
         <p
           className="text-sm md:text-base lg:text-lg max-w-2xl mx-auto mb-8 text-gray-200 drop-shadow-md font-[family-name:var(--font-geist-mono)]"

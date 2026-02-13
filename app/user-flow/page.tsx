@@ -96,7 +96,7 @@ export default function UserFlowPage() {
                             <button
                                 key={opt.id}
                                 onClick={() => handleLevelSelect(opt.id)}
-                                className="px-10 py-4 rounded-xl bg-white/5 border border-white/10 text-white font-bold text-lg hover:bg-[#7C3AED] hover:border-[#7C3AED] transition-all duration-300 transform hover:scale-105 active:scale-95"
+                                className="px-6 md:px-10 py-3 md:py-4 rounded-xl bg-white/5 border border-white/10 text-white font-bold text-base md:text-lg hover:bg-[#7C3AED] hover:border-[#7C3AED] transition-all duration-300 transform hover:scale-105 active:scale-95"
                                 style={{ fontFamily: "var(--font-minecraft), monospace" }}
                             >
                                 {opt.title}
@@ -110,8 +110,8 @@ export default function UserFlowPage() {
             {stage === "loading" && (
                 <div className="relative z-10 text-center px-6 max-w-lg w-full">
                     <h2
-                        className="text-white text-2xl md:text-3xl font-bold mb-8 animate-pulse"
-                        style={{ fontFamily: "var(--font-minecraft), monospace" }}
+                        className="text-white text-xl md:text-3xl font-bold mb-8 animate-pulse"
+                        style={{ fontFamily: "var(--font-minecraft), monospace", lineHeight: "1.3" }}
                     >
                         We are creating best course for you
                     </h2>
@@ -165,9 +165,6 @@ export default function UserFlowPage() {
                                 }}
                                 src="/Home/html (1).mp4"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-center justify-center">
-                                <span className="text-white text-5xl font-extrabold drop-shadow-lg">HTML5</span>
-                            </div>
                         </div>
 
                         {/* Card Body */}
@@ -186,10 +183,11 @@ export default function UserFlowPage() {
                             <h3
                                 style={{
                                     color: "#FFFFFF",
-                                    fontSize: "1.75rem",
+                                    fontSize: "clamp(1.4rem, 5vw, 1.75rem)",
                                     fontWeight: "bold",
                                     margin: "0.5rem 0 0.75rem",
-                                    fontFamily: "var(--font-minecraft), monospace"
+                                    fontFamily: "var(--font-minecraft), monospace",
+                                    lineHeight: "1.2"
                                 }}
                             >
                                 HTML Foundations
@@ -214,11 +212,11 @@ export default function UserFlowPage() {
                                 style={{
                                     display: "block",
                                     width: "100%",
-                                    padding: "1rem",
+                                    padding: "0.85rem",
                                     backgroundColor: "#7C3AED",
                                     color: "#FFFFFF",
                                     fontFamily: "var(--font-minecraft), 'Minecraftia', monospace",
-                                    fontSize: "1rem",
+                                    fontSize: "clamp(0.9rem, 4vw, 1rem)",
                                     fontWeight: "bold",
                                     border: "none",
                                     borderRadius: "8px",
