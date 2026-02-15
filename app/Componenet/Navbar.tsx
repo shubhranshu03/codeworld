@@ -95,38 +95,43 @@ export default function Navbar() {
           }}
         >
           {navLinks.map((label) => (
-            <button
+            <Link
               key={label}
-              type="button"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.25rem",
-                background: "none",
-                border: "none",
-                color: textColor,
-                fontFamily: "inherit",
-                fontSize: "0.9rem",
-                cursor: "pointer",
-                padding: "0.25rem 0",
-              }}
+              href={label === "Dashboard" ? "/dashboard" : label === "Practice" ? "/user-flow" : label === "Pricing" ? "/pricing" : "#"}
+              className="inline-flex items-center gap-1 text-inherit no-underline"
             >
-              {label}
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 10 10"
-                fill="none"
-                style={{ flexShrink: 0 }}
+              <button
+                type="button"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.25rem",
+                  background: "none",
+                  border: "none",
+                  color: textColor,
+                  fontFamily: "inherit",
+                  fontSize: "0.9rem",
+                  cursor: "pointer",
+                  padding: "0.25rem 0",
+                }}
               >
-                <path
-                  d="M2 3.5L5 6.5L8 3.5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="square"
-                />
-              </svg>
-            </button>
+                {label}
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 10 10"
+                  fill="none"
+                  style={{ flexShrink: 0 }}
+                >
+                  <path
+                    d="M2 3.5L5 6.5L8 3.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              </button>
+            </Link>
           ))}
         </div>
       )}

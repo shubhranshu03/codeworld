@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Code2, Heart, Twitter, Github, Linkedin, MessageCircle } from "lucide-react";
 
 export default function Footer() {
     return (
@@ -53,10 +54,10 @@ export default function Footer() {
                         <div>
                             <h4 className="font-bold mb-4">Company</h4>
                             <ul className="space-y-2 opacity-70 text-sm">
-                                <li><a href="#" className="hover:text-[#7C3AED] transition-colors">About Us</a></li>
+                                <li><a href="/terms" className="hover:text-[#7C3AED] transition-colors">Terms</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Careers</a></li>
                                 <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Contact</a></li>
-                                <li><a href="#" className="hover:text-[#7C3AED] transition-colors">Privacy Policy</a></li>
+                                <li><a href="/privacy" className="hover:text-[#7C3AED] transition-colors">Privacy Policy</a></li>
                             </ul>
                         </div>
                     </div>
@@ -67,19 +68,19 @@ export default function Footer() {
                             © 2026 CodeWorld. All rights reserved.
                         </p>
 
-                        {/* Social Links */}
-                        <div className="flex gap-4">
-                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
-                                <span className="text-sm">𝕏</span>
+                        {/* Social Icons */}
+                        <div className="flex space-x-6 mb-4 md:mb-0">
+                            <a href="#" className="transform hover:scale-110 transition-transform text-[var(--foreground)] hover:text-[#7C3AED]">
+                                <Twitter size={20} />
                             </a>
-                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
-                                <span className="text-sm">in</span>
+                            <a href="#" className="transform hover:scale-110 transition-transform text-[var(--foreground)] hover:text-[#7C3AED]">
+                                <Github size={20} />
                             </a>
-                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
-                                <span className="text-sm">GH</span>
+                            <a href="#" className="transform hover:scale-110 transition-transform text-[var(--foreground)] hover:text-[#7C3AED]">
+                                <Linkedin size={20} />
                             </a>
-                            <a href="#" className="w-8 h-8 rounded-full bg-current/5 hover:bg-[#7C3AED] hover:text-white flex items-center justify-center transition-colors">
-                                <span className="text-sm">YT</span>
+                            <a href="#" className="transform hover:scale-110 transition-transform text-[var(--foreground)] hover:text-[#7C3AED]">
+                                <MessageCircle size={20} />
                             </a>
                         </div>
                     </div>

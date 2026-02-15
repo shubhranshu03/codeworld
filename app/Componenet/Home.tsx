@@ -7,86 +7,7 @@ import Navbar from "./Navbar";
 const CROSSFADE_DURATION = 1.5; // seconds for smoother crossfade
 
 export default function Home() {
-  const videoRef0 = useRef<HTMLVideoElement>(null);
-  const videoRef1 = useRef<HTMLVideoElement>(null);
-  const [sources, setSources] = useState(["/Home/home6.mp4", "/Home/home7.mp4"]);
-  const [opacity0, setOpacity0] = useState(1);
-  const [opacity1, setOpacity1] = useState(0);
-  const currentActiveIndex = useRef(0);
-  const transitioning = useRef(false);
-
-  const startCrossfadeTo = (toIndex: 0 | 1) => {
-    if (transitioning.current) return;
-    transitioning.current = true;
-
-    const nextVideo = toIndex === 0 ? videoRef0.current : videoRef1.current;
-    if (nextVideo) {
-      nextVideo.currentTime = 0;
-      nextVideo.play().catch(e => console.log("Play failed", e));
-    }
-
-    if (toIndex === 1) {
-      setOpacity0(0);
-      setOpacity1(1);
-    } else {
-      setOpacity1(0);
-      setOpacity0(1);
-    }
-
-    currentActiveIndex.current = toIndex;
-
-    setTimeout(() => {
-      transitioning.current = false;
-      const prevVideo = toIndex === 0 ? videoRef1.current : videoRef0.current;
-      prevVideo?.pause();
-
-      // After transition is done, ensure the NEXT video to play is always home7
-      // If we just transitioned to 1 (home7), make sure 0 is set to home7 for next loop
-      // If we just transitioned to 0 (which would be home7 in later loops), make sure 1 is home7
-      setSources(prev => {
-        const nextSources = [...prev];
-        nextSources[toIndex === 0 ? 1 : 0] = "/Home/home7.mp4";
-        return nextSources;
-      });
-    }, CROSSFADE_DURATION * 1000);
-  };
-
-  const setupVideo = (ref: React.RefObject<HTMLVideoElement | null>, index: 0 | 1) => {
-    const video = ref.current;
-    if (!video) return;
-
-    const onTimeUpdate = () => {
-      if (video.duration && !transitioning.current && currentActiveIndex.current === index) {
-        const timeLeft = video.duration - video.currentTime;
-        if (timeLeft <= CROSSFADE_DURATION && timeLeft > 0) {
-          startCrossfadeTo(index === 0 ? 1 : 0);
-        }
-      }
-    };
-
-    video.addEventListener("timeupdate", onTimeUpdate);
-    return () => video.removeEventListener("timeupdate", onTimeUpdate);
-  };
-
-  useEffect(() => {
-    const cleanup0 = setupVideo(videoRef0, 0);
-    const cleanup1 = setupVideo(videoRef1, 1);
-    return () => {
-      cleanup0?.();
-      cleanup1?.();
-    };
-  }, [sources]); // Re-register when sources change to ensure current refs are handled
-
-  const videoStyle = (opacity: number) => ({
-    position: "absolute" as const,
-    top: 0,
-    left: 0,
-    width: "100%",
-    height: "100%",
-    objectFit: "cover" as const,
-    opacity,
-    transition: `opacity ${CROSSFADE_DURATION}s cubic-bezier(0.4, 0, 0.2, 1)`,
-  });
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
     <div
@@ -101,23 +22,39 @@ export default function Home() {
       }}
     >
       <Navbar />
+
+      {/* Background Video */}
       <video
-        ref={videoRef0}
+        ref={videoRef}
         autoPlay
         muted
+        loop
         playsInline
-        style={videoStyle(opacity0)}
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          zIndex: 1
+        }}
       >
-        <source src={sources[0]} type="video/mp4" />
+        <source src="/Home/video2.mp4" type="video/mp4" />
       </video>
-      <video
-        ref={videoRef1}
-        muted
-        playsInline
-        style={videoStyle(opacity1)}
-      >
-        <source src={sources[1]} type="video/mp4" />
-      </video>
+
+      {/* Dark Overlay for Readability */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(0,0,0,0.5)",
+          zIndex: 2
+        }}
+      />
       <div
         style={{
           position: "absolute",

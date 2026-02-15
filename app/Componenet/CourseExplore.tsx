@@ -101,29 +101,46 @@ const COURSES = [
 export default function CourseExplore() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [search, setSearch] = useState("");
+  const [dynamicCourses, setDynamicCourses] = useState<any[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    // Reveal Observer
     const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    if (el) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setIsVisible(true);
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      );
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
   }, []);
 
-  const filteredCourses = COURSES.filter((course) => {
+  useEffect(() => {
+    // Dynamic Data Loading
+    const saved = JSON.parse(localStorage.getItem("codeworld-courses") || "[]");
+    setDynamicCourses(saved.filter((c: any) => c.status === "Published"));
+  }, []);
+
+  const allCourses = [
+    ...COURSES.map(c => ({
+      ...c,
+      tagline: c.description
+    })),
+    ...dynamicCourses
+  ];
+
+  const filteredCourses = allCourses.filter((course) => {
     const matchCategory =
       activeCategory === "All" || course.category === activeCategory;
     const matchSearch =
       search.trim() === "" ||
       course.title.toLowerCase().includes(search.toLowerCase()) ||
-      course.description.toLowerCase().includes(search.toLowerCase());
+      (course.tagline || "").toLowerCase().includes(search.toLowerCase());
     return matchCategory && matchSearch;
   });
 
@@ -375,7 +392,7 @@ export default function CourseExplore() {
                     overflow: "hidden",
                   }}
                 >
-                  {course.description}
+                  {course.tagline}
                 </p>
                 <span
                   style={{
@@ -391,7 +408,7 @@ export default function CourseExplore() {
                 >
                   {course.tag}
                 </span>
-                <Link href="/user-flow">
+                <Link href={`/courses/${course.id}`}>
                   <button
                     style={{
                       display: "block",
@@ -417,7 +434,7 @@ export default function CourseExplore() {
                       e.currentTarget.style.transform = "translateY(0)";
                     }}
                   >
-                    Learn More
+                    Start Adventure
                   </button>
                 </Link>
               </div>
