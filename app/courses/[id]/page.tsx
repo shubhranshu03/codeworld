@@ -259,14 +259,75 @@ export default function CourseDetailPage() {
     const [completedPages, setCompletedPages] = useState<Set<number>>(new Set());
     const contentRef = useRef<HTMLDivElement>(null);
 
+    // Static courses data (mirrors CourseExplore.tsx but with content)
+    const STATIC_COURSES: Course[] = [
+        {
+            id: "1",
+            title: "Python",
+            tagline: "Learn programming fundamentals with Python.",
+            category: "All",
+            status: "Published",
+            lastModified: "2024-01-01",
+            pages: [
+                {
+                    title: "Introduction to Python",
+                    content: "<h1>Welcome to Python!</h1><p>Python is a high-level, interpreted programming language known for its easy readability.</p><pre><code>print('Hello, World!')</code></pre>",
+                    quiz: [
+                        {
+                            question: "What is the correct file extension for Python files?",
+                            options: [".py", ".pt", ".pyt", ".python"],
+                            correctIndex: 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "2",
+            title: "HTML",
+            tagline: "Create your first website with HTML.",
+            category: "HTML",
+            status: "Published",
+            lastModified: "2024-01-01",
+            pages: [
+                {
+                    title: "HTML Basics",
+                    content: "<h1>Introduction to HTML</h1><p>HTML stands for HyperText Markup Language. It is the standard markup language for documents designed to be displayed in a web browser.</p><pre><code>&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n&lt;body&gt;\n\n&lt;h1&gt;My First Heading&lt;/h1&gt;\n&lt;p&gt;My first paragraph.&lt;/p&gt;\n\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>",
+                    quiz: [
+                        {
+                            question: "What does HTML stand for?",
+                            options: ["Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language", "Hyper Tool Markup Language"],
+                            correctIndex: 0
+                        }
+                    ]
+                }
+            ]
+        },
+        // Add placeholders for other static IDs to prevent crashes, or copy full content if available
+        { id: "3", title: "CSS", tagline: "Style your websites.", category: "CSS", status: "Published", lastModified: "", pages: [{ title: "CSS Intro", content: "<h1>CSS Content</h1>", quiz: [] }] },
+        { id: "4", title: "JavaScript", tagline: "Make it interactive.", category: "All", status: "Published", lastModified: "", pages: [{ title: "JS Intro", content: "<h1>JS Content</h1>", quiz: [] }] },
+        { id: "5", title: "Java", tagline: "Build robust apps.", category: "Java", status: "Published", lastModified: "", pages: [{ title: "Java Intro", content: "<h1>Java Content</h1>", quiz: [] }] },
+        { id: "6", title: "Git", tagline: "Version control.", category: "Git", status: "Published", lastModified: "", pages: [{ title: "Git Intro", content: "<h1>Git Content</h1>", quiz: [] }] },
+        { id: "7", title: "DSA", tagline: "Algorithms.", category: "DSA", status: "Published", lastModified: "", pages: [{ title: "DSA Intro", content: "<h1>DSA Content</h1>", quiz: [] }] },
+        { id: "8", title: "AI", tagline: "Artificial Intelligence.", category: "AI", status: "Published", lastModified: "", pages: [{ title: "AI Intro", content: "<h1>AI Content</h1>", quiz: [] }] },
+        { id: "9", title: "React", tagline: "Modern UI.", category: "All", status: "Published", lastModified: "", pages: [{ title: "React Intro", content: "<h1>React Content</h1>", quiz: [] }] },
+    ];
+
     useEffect(() => {
         const saved = JSON.parse(localStorage.getItem("codeworld-courses") || "[]");
-        const found = saved.find((c: any) => c.id === id);
+        let found = saved.find((c: any) => c.id === id);
+
+        // Fallback to static courses if not found in localStorage
+        if (!found) {
+            found = STATIC_COURSES.find(c => c.id === id);
+        }
 
         if (found) {
             setCourse(found);
         } else {
-            router.push("/");
+            // Allow a brief moment before redirecting, or just show a "Not Found" state
+            // router.push("/"); 
+            // Commented out redirect to debug if it's just slow loading
         }
         setIsLoading(false);
     }, [id, router]);
